@@ -1,0 +1,6 @@
+campaign_id,channel,segment,event_date,impressions,clicks,conversions,spend,crm_leads
+spring-launch-2026,paid_search,enterprise,2026-05-01,120000,7200,610,18200.50,420
+spring-launch-2026,paid_social,mid_market,2026-05-01,180000,9100,540,14600.00,380
+spring-launch-2026,email,existing_customers,2026-05-01,45000,6900,900,1200.00,760
+retention-q2-2026,paid_search,existing_customers,2026-05-02,90000,4100,210,9800.00,180
+retention-q2-2026,crm,high_value,2026-05-02,22000,3100,480,1800.00,390

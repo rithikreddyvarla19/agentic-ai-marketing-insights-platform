@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: marketing-insights-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: marketing-insights-api
+  template:
+    metadata:
+      labels:
+        app: marketing-insights-api
+    spec:
+      containers:
+        - name: api
+          image: marketing-insights-api:latest
+          ports:
+            - containerPort: 8000
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: marketing-insights-secrets
+                  key: database-url
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: marketing-insights-api
+spec:
+  selector:
+    app: marketing-insights-api
+  ports:
+    - port: 80
+      targetPort: 8000
