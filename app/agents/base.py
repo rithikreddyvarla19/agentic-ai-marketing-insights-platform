@@ -32,7 +32,9 @@ class InsightGeneratorAgent:
         self.llm = llm or MockLLM()
 
     def generate(self, campaign_id: str, kpis, anomalies: list[str]) -> str:
-        anomaly_text = " ".join(anomalies) if anomalies else "No major anomalies detected."
+        anomaly_text = (
+            " ".join(anomalies) if anomalies else "No major anomalies detected."
+        )
         prompt = (
             f"{campaign_id} delivered {kpis.conversions} conversions at "
             f"${kpis.cost_per_conversion} CPA. {anomaly_text}"

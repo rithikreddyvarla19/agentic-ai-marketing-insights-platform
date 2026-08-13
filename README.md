@@ -6,7 +6,13 @@ FastAPI application that orchestrates local mock LLM agents to analyze multi-cha
 
 ## Business Problem
 
-Marketing teams need campaign insights across ads, web, and CRM signals without waiting for manual analysis. This project demonstrates automated KPI review, anomaly detection, memory, and budget recommendations.
+Marketing teams need consistent campaign analysis across ads, web, and CRM signals. The application calculates KPIs, flags anomalies, and records rule-based budget recommendations.
+
+## Constraints and trade-offs
+
+- The agents are deterministic local components, not an evaluated LLM system.
+- Recommendations are heuristics and require human review; they do not execute campaign changes.
+- SQLite supports local tests, while concurrent workloads require PostgreSQL and operational monitoring.
 
 ## Architecture
 

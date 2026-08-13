@@ -12,7 +12,9 @@ def ingest_campaign_rows(db: Session, records: list[CampaignIngestRecord]) -> in
 
 
 def campaign_metrics(db: Session, campaign_id: str) -> dict:
-    rows = db.query(CampaignMetric).filter(CampaignMetric.campaign_id == campaign_id).all()
+    rows = (
+        db.query(CampaignMetric).filter(CampaignMetric.campaign_id == campaign_id).all()
+    )
     if not rows:
         raise ValueError(f"No metrics found for campaign {campaign_id}")
     kpis = calculate_kpis(rows)

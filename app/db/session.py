@@ -1,5 +1,4 @@
 import os
-from typing import Optional, Tuple
 
 from sqlalchemy import create_engine
 from sqlalchemy.engine import Engine
@@ -16,7 +15,7 @@ def normalize_database_url(database_url: str) -> str:
     return database_url
 
 
-def build_engine(database_url: Optional[str] = None) -> Engine:
+def build_engine(database_url: str | None = None) -> Engine:
     url = normalize_database_url(
         database_url or os.getenv("DATABASE_URL", "sqlite:///./marketing.db")
     )
@@ -24,7 +23,9 @@ def build_engine(database_url: Optional[str] = None) -> Engine:
     return create_engine(url, connect_args=connect_args, pool_pre_ping=True)
 
 
-def create_session_factory(database_url: Optional[str] = None) -> Tuple[Engine, sessionmaker[Session]]:
+def create_session_factory(
+    database_url: str | None = None,
+) -> tuple[Engine, sessionmaker[Session]]:
     engine = build_engine(database_url)
     from app.models import entities  # noqa: F401
 
