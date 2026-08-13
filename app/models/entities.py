@@ -30,4 +30,6 @@ class CampaignInsight(Base):
     agent_name: Mapped[str] = mapped_column(String(80), index=True)
     summary: Mapped[str] = mapped_column(Text)
     recommendation: Mapped[str] = mapped_column(Text)
-    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow, index=True)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime, default=datetime.utcnow, index=True
+    )

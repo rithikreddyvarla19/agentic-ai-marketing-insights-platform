@@ -1,5 +1,4 @@
 from datetime import date, datetime
-from typing import List
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -17,7 +16,7 @@ class CampaignIngestRecord(BaseModel):
 
 
 class CampaignIngestRequest(BaseModel):
-    records: List[CampaignIngestRecord]
+    records: list[CampaignIngestRecord]
 
 
 class CampaignMetricsResponse(BaseModel):

@@ -9,7 +9,11 @@ from app.schemas.campaign import (
     CampaignIngestRequest,
     CampaignMetricsResponse,
 )
-from app.services.marketing_service import campaign_metrics, ingest_campaign_rows, recent_insights
+from app.services.marketing_service import (
+    campaign_metrics,
+    ingest_campaign_rows,
+    recent_insights,
+)
 
 router = APIRouter()
 
@@ -28,7 +32,9 @@ def health() -> dict:
 
 
 @router.post("/campaigns/ingest")
-def ingest_campaigns(payload: CampaignIngestRequest, db: Session = Depends(get_db)) -> dict:
+def ingest_campaigns(
+    payload: CampaignIngestRequest, db: Session = Depends(get_db)
+) -> dict:
     inserted = ingest_campaign_rows(db, payload.records)
     return {"inserted": inserted}
 
